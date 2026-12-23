@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Edusync",
+    "slug": "unicampus-mobile",
+    "version": "3.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "buildNumber": "3",
+      "bundleIdentifier": "com.intense.unicampus",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Allow Edusync to save event photos to your Gallery.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Edusync to save event photos to your Gallery."
+      }
+    },
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#FFFFFF",
+      "translucent": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.intense.edusync",
+      "versionCode": 3,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Edusync to save event photos to your Gallery.",
+          "savePhotosPermission": "Allow Edusync to save event photos to your Gallery."
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Inter-Regular.ttf",
+            "./assets/fonts/Inter-Medium.ttf",
+            "./assets/fonts/Inter-SemiBold.ttf",
+            "./assets/fonts/Inter-Bold.ttf",
+            "./assets/fonts/Inter-ExtraBold.ttf"
+          ]
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://appservlive.unicampus.in",
+      "payApiBaseUrl": "https://ucpayprod.unicampus.in"
+    }
+  }
+}
