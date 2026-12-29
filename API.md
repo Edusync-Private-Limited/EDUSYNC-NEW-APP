@@ -170,8 +170,8 @@ This document is the central reference for all HTTP APIs, service wrappers, auth
 | `/campusservice/campusservice.svc/examWiseSubjects/` | `GET` | Teacher/Staff/Admin | List subjects for exam |
 | `/campusservice/campusservice.svc/getStudentMarksSubjectWise/` | `GET` | Teacher/Staff/Admin | Fetch student marks for subject |
 | `/campusservice/campusservice.svc/updateExamMarks/` | `GET` | Teacher/Staff/Admin | Update marks for one student |
-| `/staffservice/StaffService.svc/GetAllTaskNoticesStudent/` | `GET` | Teacher/Staff/Admin | List staff/school notices |
-| `/staffservice/StaffService.svc/PrepareNewNotice` | `POST` | Teacher/Staff/Admin | Publish notice + optional attachment |
+| `/studentservice/StudentService.svc/GetStudentAllTaskNotices/` | `GET` | Teacher/Staff/Admin | List staff/school notices |
+| `/studentservice/StudentService.svc/PrepareNewNotice` | `POST` | Teacher/Staff/Admin | Publish notice + optional attachment |
 | `/campusservice/campusservice.svc/LoadMsgs/` | `GET` | Teacher/Staff/Admin | Fetch teacher-parent messages |
 
 - **Attendance Wrappers (`src/api/attendance.ts`)**: `getClasses()`, `getSections()`, `getStudentsForAttendance()`, `submitAttendance()` wrap `teacherPortal.ts` functions for `AttendanceHomeScreen.tsx` and `AttendanceReviewScreen.tsx`.

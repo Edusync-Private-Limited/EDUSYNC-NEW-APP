@@ -958,10 +958,10 @@ export interface TeacherNoticeRecord {
 /**
  * Fetches school and staff notices with grouped attachments.
  *
- * - **Method & Endpoint:** `GET /staffservice/StaffService.svc/GetAllTaskNoticesStudent/`
+ * - **Method & Endpoint:** `GET /studentservice/StudentService.svc/GetStudentAllTaskNotices/`
  * - **Auth & Roles:** WCF query-param identity (no Bearer header); Teacher/Staff/Admin
- * - **Params:** `userId: string`, `partnerId: string`, `academicYearId: string` (required); `classId?: string`, `sectionId?: string`
- * - **Success Response:** `Promise<TeacherNoticeItem[]>`
+ * - **Params:** Staff user, partner and academic year from the current session.
+ * - **Success Response:** `Promise<TeacherNoticeRecord[]>`
  * - **Errors:** Throws `Error(parseApiError(error))` on failure; handled in `NotificationsScreen.tsx`
  * - **Used In:** `NotificationsScreen.tsx`
  *
@@ -971,41 +971,24 @@ export interface TeacherNoticeRecord {
 export async function fetchTeacherNotices(
   userId: string,
   partnerId: string,
-  academicYearId: string,
-  classId?: string,
-  sectionId?: string
+  academicYearId: string
 ): Promise<TeacherNoticeRecord[]> {
   try {
-    const response = await apiClient.get('/staffservice/StaffService.svc/GetAllTaskNoticesStudent/', {
+    const response = await apiClient.get('/studentservice/StudentService.svc/GetStudentAllTaskNotices/', {
       params: {
-        UserId: userId,
-        ClassId: classId || '0',
-        SectionId: sectionId || '0',
+        AcademicYearId: academicYearId,
         TaskId: '0',
+        UserId: userId,
         PartnerId: partnerId,
-        AcademicYearId: academicYearId || '0',
         TaskOrNotice: 'n',
+        ClassId: '0',
       },
     });
 
-    const data = parseWcfResponseTeacher(response.data);
-    // The WCF response wraps results as:
-    // { GetAllTaskNoticesStudentResult: { Table: [...] } }
-    // OR returns a string error like "kindly provide valid details"
-    let list: any[] = [];
-    const result = data?.GetAllTaskNoticesStudentResult;
-    if (result && typeof result === 'object') {
-      // Normal success: result is an object with Table key
-      const table = result.Table;
-      list = Array.isArray(table) ? table : [];
-    } else if (result && typeof result === 'string') {
-      // Error string from server — not a real error, just empty data
-      console.log('Notice API message:', result);
-      list = [];
-    } else {
-      // Fallback: try root-level Table
-      list = data?.Rows || data?.Table || (Array.isArray(data) ? data : []);
-    }
+    const data = parseWcfResponse(response.data);
+    const result = parseWcfResponse(data?.GetStudentAllTaskNoticesResult ?? data);
+    const rows = result?.Rows ?? result?.Table ?? result?.Table1 ?? result;
+    const list = Array.isArray(rows) ? rows : [];
 
     // Filter out deleted notices that the backend might still return
     const activeList = list.filter((item: any) => {
@@ -1060,7 +1043,7 @@ export async function fetchTeacherNotices(
 /**
  * Publishes a new school/class notice with an optional file attachment.
  *
- * - **Method & Endpoint:** `POST /staffservice/StaffService.svc/PrepareNewNotice`
+ * - **Method & Endpoint:** `POST /studentservice/StudentService.svc/PrepareNewNotice`
  * - **Auth & Roles:** WCF custom headers (`userid`, `partnerid`, `createdby`, etc.; no Bearer header); Teacher/Staff/Admin
  * - **Params:** `params` object (required: `createdBy`, `classId`, `sectionId`, `title`, `details`, `dueDate`, `smsRequired`, `partnerId`, `academicYearId`; optional: `file`)
  * - **Body:** Raw file `Blob` when `params.file` is provided, else empty `FormData`
@@ -1088,7 +1071,7 @@ export async function submitTeacherNotice(params: {
   } | null;
 }): Promise<{ success: boolean; result: string }> {
   try {
-    const uploadUrl = '/staffservice/StaffService.svc/PrepareNewNotice';
+    const uploadUrl = '/studentservice/StudentService.svc/PrepareNewNotice';
     const ext = params.file ? params.file.name.substring(params.file.name.lastIndexOf('.')) : '';
 
     const headers: Record<string, string> = {
